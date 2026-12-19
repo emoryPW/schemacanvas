@@ -255,10 +255,13 @@ for (const scheme of ['light', 'dark'] as const) {
         ['图表选项', 'dialog-diagram-options'],
         ['键盘快捷键', 'dialog-shortcuts'],
         ['设置', 'dialog-settings'],
-        ['关于 SchemaCanvas', 'dialog-about'],
+        ['关于 SchemaCanvas Pro', 'dialog-about'],
       ] as const) {
         await runCommand(page, label);
         await expect(page.getByRole('dialog')).toBeVisible();
+        if (name === 'dialog-about') {
+          await expect(page.getByRole('dialog', { name: label, exact: true })).toContainText('SchemaCanvas Pro 1.0.2');
+        }
         await page.waitForTimeout(500);
         await check(c, name, { scope: '[role=dialog]' });
         // every tab / format option inside export and import

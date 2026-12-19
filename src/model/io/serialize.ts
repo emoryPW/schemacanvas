@@ -1,7 +1,8 @@
 import { nowIso } from '../clock';
 import { PROJECT_FORMAT, SCHEMA_VERSION, type Project, type ProjectFile } from '../types';
 
-export const APP_INFO = { name: 'SchemaCanvas', version: '0.1.0' } as const;
+// Shared with About. Check the version in tests without bundling the package manifest.
+export const APP_INFO = { name: 'SchemaCanvas', version: '1.0.2' } as const;
 
 /** The `ProjectFile` envelope as an object (what IndexedDB records and `serializeProject` both describe). */
 export function toProjectFile(project: Project, savedAt: string = nowIso()): ProjectFile {

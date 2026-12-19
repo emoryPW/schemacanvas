@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="application-name" content="SchemaCanvas Student">
+<meta name="version" content="1.0.2">
+<title>SchemaCanvas Student</title>
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<header>
+  <h1><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M22 8H9v8h14v8H10" fill="none" stroke="white" stroke-width="2"/><path fill="white" d="M19 5h6v6h-6zM7 21h6v6H7z"/></svg>SchemaCanvas <span>Student</span></h1>
+  <div class="history">
+    <button id="undo" title="Undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 4 10l5 5M4 10h10a6 6 0 0 1 6 6v3"/></svg><span>Undo</span></button>
+    <button id="redo" title="Redo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 5 5-5 5m5-5H10a6 6 0 0 0-6 6v3"/></svg><span>Redo</span></button>
+  </div>
+  <div class="files">
+    <button id="new" aria-label="New drawing"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM9 13h6m-3-3v6"/></svg>New</button>
+    <button id="open" aria-label="Open drawing"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V5h7l2 2h8v3M3 19l3-9h16l-3 9z"/></svg>Open</button>
+    <input id="file" type="file" accept=".json,application/json" hidden>
+    <button id="save" aria-label="Save drawing"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Save</button>
+    <button id="export"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M5 12H4v9h16v-9h-1"/></svg>Export SVG</button>
+  </div>
+</header>
+<main>
+  <nav aria-label="Drawing tools" id="tools">
+    <button data-tool="select" aria-pressed="true"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M8 2 25 13l-8 1-4 8z" fill="currentColor"/></svg>Select</button>
+    <button data-tool="square" aria-pressed="false"><svg viewBox="0 0 32 24" aria-hidden="true"><rect x="7" y="3" width="18" height="18"/></svg>Square</button>
+    <button data-tool="circle" aria-pressed="false"><svg viewBox="0 0 32 24" aria-hidden="true"><circle cx="16" cy="12" r="9.5"/></svg>Circle</button>
+    <button data-tool="rectangle" aria-pressed="false"><svg viewBox="0 0 32 24" aria-hidden="true"><rect x="3" y="5" width="26" height="14"/></svg>Rectangle</button>
+    <button data-tool="ellipse" aria-pressed="false"><svg viewBox="0 0 32 24" aria-hidden="true"><ellipse cx="16" cy="12" rx="13" ry="7.5"/></svg>Ellipse</button>
+    <button data-tool="diamond" aria-pressed="false"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M16 2 30 12 16 22 2 12z"/></svg>Diamond</button>
+    <button data-tool="triangle" aria-pressed="false"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M16 2 29 21H3z"/></svg>Triangle</button>
+    <button data-tool="table" aria-pressed="false"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M2 6h28v12H2zM11 6v12M21 6v12"/></svg>Table</button>
+    <button data-tool="line" aria-pressed="false"><svg viewBox="0 0 32 24" aria-hidden="true"><circle cx="5" cy="19" r="3"/><circle cx="27" cy="5" r="3"/><path d="m7.5 17.4 17-10.8"/></svg>Connect</button>
+  </nav>
+  <div class="viewport" tabindex="0" aria-label="Scrollable drawing area">
+    <svg id="board" viewBox="0 0 1200 800" width="1200" height="800" aria-label="Drawing canvas">
+      <g id="edges"></g><g id="nodes"></g><g id="overlay"></g>
+    </svg>
+  </div>
+  <details id="details" open>
+    <summary>Details</summary>
+    <div class="inspector">
+      <label class="picker">Object<select id="objects"><option value="">None</option></select></label>
+      <button id="place" hidden>Place shape</button>
+      <section id="cell-controls" hidden>
+        <label class="picker">Cell<select id="cells"></select></label>
+        <label>Cell label<input id="cellLabel" maxlength="80" autocomplete="off"></label>
+        <div class="pair">
+          <label>Cell width<input id="cellWidth" type="number" min="32" step="any"></label>
+          <label class="check"><input type="checkbox" id="cellUnderline">Underline cell</label>
+          <button id="cellLeft">Move left</button><button id="cellRight">Move right</button>
+          <button id="addCell">Add cell</button><button id="deleteCell">Delete cell</button>
+        </div>
+      </section>
+      <section id="appearance" hidden>
+        <div class="samples" role="group" aria-label="Stroke">
+          <button data-style="single" aria-pressed="true"><svg viewBox="0 0 44 12" aria-hidden="true"><path d="M1 6h42"/></svg>Single</button>
+          <button data-style="double" aria-pressed="false"><svg viewBox="0 0 44 12" aria-hidden="true"><path d="M1 4h42M1 8h42"/></svg>Double</button>
+          <button data-style="dashed" aria-pressed="false"><svg viewBox="0 0 44 12" aria-hidden="true"><path stroke-dasharray="6 3" d="M1 6h42"/></svg>Dashed</button>
+        </div>
+        <div id="arrows" class="pair" hidden>
+          <label class="check"><input type="checkbox" id="startArrow">Start arrow</label>
+          <label class="check"><input type="checkbox" id="endArrow">End arrow</label>
+        </div>
+      </section>
+      <section id="connect-form" hidden>
+        <label>From<select id="from"></select></label>
+        <label>To<select id="to"></select></label>
+        <button id="connect">Draw connection</button>
+      </section>
+      <section id="properties" hidden>
+        <label><span id="name-label">Label</span><input id="name" maxlength="80" autocomplete="off"></label>
+        <div class="pair" id="positions">
+          <label>X position<input id="x" type="number" step="any"></label>
+          <label>Y position<input id="y" type="number" step="any"></label>
+          <label>Width<input id="width" type="number" min="24" step="any"></label>
+          <label>Height<input id="height" type="number" min="24" step="any"></label>
+          <label class="check"><input type="checkbox" id="underline">Underline</label>
+        </div>
+        <div class="pair" id="endpoint-labels" hidden>
+          <label>Start label<input id="startLabel" maxlength="16" autocomplete="off"></label>
+          <label>End label<input id="endLabel" maxlength="16" autocomplete="off"></label>
+        </div>
+      </section>
+      <section id="bend-controls" hidden>
+        <label>Bend<select id="bends"></select></label>
+        <div class="pair">
+          <label>Bend X<input id="bendX" type="number" step="any"></label>
+          <label>Bend Y<input id="bendY" type="number" step="any"></label>
+          <button id="addBend">Add bend</button><button id="deleteBend">Delete bend</button>
+        </div>
+      </section>
+      <section class="pair" id="object-actions" hidden>
+        <button id="duplicate">Duplicate</button><button id="delete">Delete</button>
+      </section>
+    </div>
+  </details>
+</main>
+<footer><span id="mode"></span><span id="status" role="status" aria-live="polite"></span><span id="storage"></span></footer>
+</body>
+</html>

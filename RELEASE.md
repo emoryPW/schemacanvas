@@ -1,23 +1,23 @@
-# SchemaCanvas release: GitHub Pages
+# SchemaCanvas Pro and Student v1.0.2: GitHub Pages
 
-Status: **release candidate, not created, pushed or published.** The steps under "One-time setup" run only after the owner approves them.
-Nothing in this repository creates a remote, pushes, publishes or changes repository visibility by itself.
+Push or deploy only with owner approval. A push to `main` triggers the Pages workflow.
 
 ## Decisions
 
 | Item | Decision |
 |---|---|
-| Version | `v0.1.0` (`0.1.0`), public beta. The tag points at the GitHub Pages deployment commit (see "History") |
-| Repository | ONE public repository, `xipuwang/schemacanvas`, for the source code and the GitHub Pages site |
-| Site | `https://xipuwang.github.io/schemacanvas/` (project site, base path `/schemacanvas/`) |
+| Version | `v1.0.2` (`1.0.2`), the original full editor renamed SchemaCanvas Pro |
+| Repository | ONE public repository, `emoryPW/schemacanvas`, for the source code and the GitHub Pages site |
+| Site | `https://emorypw.github.io/schemacanvas/` (project site, base path `/schemacanvas/`) |
 | Licence | All Rights Reserved. No licence is granted: the repository is viewable, not reusable. Third-party licences ship in `THIRD-PARTY-NOTICES.txt` |
 | Security headers | GitHub Pages cannot send them. The strict CSP and the referrer policy are build-time `<meta>` tags; the rest is impossible on this host (table below) |
 | Deployment | GitHub Actions workflow `.github/workflows/pages.yml`, from `main`. No Cloudflare configuration is used |
 
 ## What ships
 
-`dist/` (97 files, listed with SHA-256 in [release/MANIFEST.txt](release/MANIFEST.txt)):
-- `index.html`: the app, with the meta CSP and referrer meta injected at build time.
+`dist/` (listed with SHA-256 in [release/MANIFEST.txt](release/MANIFEST.txt)):
+- `index.html`: [SchemaCanvas Pro](https://emorypw.github.io/schemacanvas/), with the meta CSP and referrer meta injected at build time.
+- `student/`: [SchemaCanvas Student](https://emorypw.github.io/schemacanvas/student/), built independently with relative assets, no Pro imports or examples, and a distinct drawing format. Both pages are publicly accessible on the same origin. A different origin and access controls are needed for assessment isolation.
 - `404.html`: GitHub Pages serves it with status 404 for any unknown path under `/schemacanvas/`. A missing asset is never answered with `index.html`, which would then be cached as immutable, and a deep link such as `/schemacanvas/a/b` gets a clear page instead of a broken shell. It links back to `/schemacanvas/`.
 - `THIRD-PARTY-NOTICES.txt`: licence texts of the 28 bundled components. Reachable at `/schemacanvas/THIRD-PARTY-NOTICES.txt`.
 - `assets/`: content-hashed JS, CSS and woff2 files, with the ELK worker.
@@ -50,7 +50,7 @@ Hosts that send headers can add what GitHub Pages cannot: `frame-ancestors 'none
 Requirements: Node 26 (`.nvmrc`) and npm.
 
 ```bash
-git clone https://github.com/xipuwang/schemacanvas.git    # or use a clean checkout of the release commit
+git clone https://github.com/emoryPW/schemacanvas.git    # or use a clean checkout of the release commit
 cd schemacanvas
 rm -rf node_modules dist
 npm ci
@@ -63,26 +63,21 @@ To build for another base path, set `SC_BASE` (for example `SC_BASE=/ npm run bu
 
 ## One-time setup and push (only after owner approval)
 
-These commands create a repository on GitHub and publish the source. Run them yourself, after the identity check below.
+Use the existing `emoryPW/schemacanvas` remote. Under Settings > Pages, the source is GitHub Actions.
+From the tested release commit, verify the identity and annotated tag, then publish both refs together without force:
 
 ```bash
-# 1. On github.com, create the PUBLIC repository xipuwang/schemacanvas.
-#    Do NOT add a README, licence or .gitignore: the first push should be exactly this repository.
-
-# 2. On github.com: Settings > Pages > Build and deployment > Source: "GitHub Actions".
-
-# 3. Locally, from the release commit, add the remote and push the branch and the existing tag.
-git remote add origin https://github.com/xipuwang/schemacanvas.git
-git push -u origin main
-git push origin v0.1.0
+git remote get-url --push origin
+git fetch origin main
+git merge-base --is-ancestor origin/main HEAD && \
+  test "$(git rev-parse 'v1.0.2^{commit}')" = "$(git rev-parse HEAD)" && \
+  git push --atomic origin HEAD:refs/heads/main refs/tags/v1.0.2
 ```
 
-- The first push to `main` starts the deployment workflow (it builds, verifies and publishes; see "What the workflow does").
+- A push to `main` starts the deployment workflow (it builds, verifies and publishes; see "What the workflow does").
 - Optional: Settings > Environments > `github-pages` > deployment branches: allow `main` only.
 
-**Identity warning.** Commits and the tag are authored by `Philip Wang <philipwang@uchicago.edu>` (repository-local Git identity). That address becomes public on push.
-If it is marked private on GitHub and "Block command line pushes that expose my email" is enabled, the push is **rejected**.
-Check https://github.com/settings/emails before the first push.
+**Identity.** Before committing or tagging, use the GitHub noreply address listed at https://github.com/settings/emails and verify the commit and tag identities before pushing.
 
 ## What the workflow does
 
@@ -93,7 +88,7 @@ Check https://github.com/settings/emails before the first push.
    - sets up Node from `.nvmrc` (26) with the npm cache;
    - `npm ci`;
    - `npx vitest run --maxWorkers=2` (unit and in-process integration tests);
-   - `npm run release:build` (notices, base `/schemacanvas/` build, publish gate);
+   - `npm run release:build` (Student unit tests, notices, Pro build at `/schemacanvas/`, independent Student bundle and publish gate);
    - `npm run release:verify` (the fresh `dist/` must match `release/MANIFEST.txt`);
    - configures Pages and uploads `dist/` as the Pages artifact.
 2. **Deploy job** publishes the artifact to the `github-pages` environment.
@@ -106,20 +101,20 @@ Run these after the deployment finishes (the Actions run shows success, and the 
 
 ```bash
 # status and content type of the app (GitHub Pages redirects /schemacanvas to /schemacanvas/)
-curl -sI https://xipuwang.github.io/schemacanvas/ | grep -i -E '^(HTTP|content-type|x-content-type-options|x-frame-options|cache-control)'
+curl -sI https://emorypw.github.io/schemacanvas/ | grep -i -E '^(HTTP|content-type|x-content-type-options|x-frame-options|cache-control)'
 
 # the meta CSP and the referrer meta are in index.html (expect a count of 1 each)
-curl -s https://xipuwang.github.io/schemacanvas/ | grep -c 'http-equiv="Content-Security-Policy"'
-curl -s https://xipuwang.github.io/schemacanvas/ | grep -c 'name="referrer"'
+curl -s https://emorypw.github.io/schemacanvas/ | grep -c 'http-equiv="Content-Security-Policy"'
+curl -s https://emorypw.github.io/schemacanvas/ | grep -c 'name="referrer"'
 
 # the notices are reachable as plain text
-curl -sI https://xipuwang.github.io/schemacanvas/THIRD-PARTY-NOTICES.txt | grep -i -E '^(HTTP|content-type)'
+curl -sI https://emorypw.github.io/schemacanvas/THIRD-PARTY-NOTICES.txt | grep -i -E '^(HTTP|content-type)'
 
 # an unknown path returns 404 (served by 404.html)
-curl -sI https://xipuwang.github.io/schemacanvas/does-not-exist | grep -i '^HTTP'
+curl -sI https://emorypw.github.io/schemacanvas/does-not-exist | grep -i '^HTTP'
 
 # the production smoke test, real input, three engines (needs: npx playwright install chromium firefox webkit)
-node scripts/smoke-prod.mjs all https://xipuwang.github.io/schemacanvas/
+node scripts/smoke-prod.mjs all https://emorypw.github.io/schemacanvas/
 ```
 
 Record the results (status codes, content types, the header values GitHub sends, the smoke result) in the Verification section below.
@@ -135,11 +130,11 @@ After either, repeat "Verify the live site".
 
 ## Manual smoke checklist (live URL)
 
-Open `https://xipuwang.github.io/schemacanvas/` in desktop Chrome, Firefox and Safari. Use a private window, so you start with no stored data.
+Open `https://emorypw.github.io/schemacanvas/` in desktop Chrome, Firefox and Safari. Use a private window, so you start with no stored data.
 
 - [ ] **Load.** The page loads. DevTools shows no console errors, and the Network tab has only same-origin requests and no 404s.
 - [ ] **Headers.** The response headers match the table above. `index.html` contains the meta CSP.
-- [ ] **Notices.** `https://xipuwang.github.io/schemacanvas/THIRD-PARTY-NOTICES.txt` shows the licence texts as plain text.
+- [ ] **Notices.** `https://emorypw.github.io/schemacanvas/THIRD-PARTY-NOTICES.txt` shows the licence texts as plain text.
 - [ ] **Pharmacy example.** Open the Pharmacy example in the ER view, then in the Relational view. The foreign-key arrows end on the referenced cells.
 - [ ] **New Chen diagram.**
   - [ ] Create an entity, a weak entity, an identifying relationship and a composite attribute. Validate: no unexpected errors.
@@ -167,7 +162,26 @@ The authoritative list is [docs/KNOWN-LIMITATIONS.md](docs/KNOWN-LIMITATIONS.md)
 - Some messages stay in English in the Chinese UI.
 - There is no collaboration or cloud storage; projects stay in the browser and in files you save.
 
-## Verification (v0.1.0)
+## Verification (v1.0.2)
+
+The original full editor is now SchemaCanvas Pro. Existing Pro project identifiers, schema version, autosaves and file extensions stay compatible. The new Student edition offers manual shapes, horizontal rows, individual cell targets, editable bends, arrows and SVG export. Its drawing format is independent of Pro. The Pro About dialog opens Student in a new tab; Student does not link back or load Pro code.
+
+Local verification with Node 26:
+
+| Check | Result |
+|---|---|
+| Clean install, type check, release build and manifest | 100 files identical using the lockfile in a fresh directory; initial Pro JS 247 KB gzip |
+| Dependency audit | No advisories for the locked production or development dependencies after updating Vite to 8.3.8 and DOMPurify to 3.5.1 |
+| Pro unit and integration | 2,281 passed, 95 skipped (gated tests) |
+| Firefox and WebKit acceptance | 88 passed across the two engines |
+| Student model and geometry | 28 passed |
+| Student browser | Chromium smoke passed on the static preview and compiled `/schemacanvas/student/` route; Firefox and WebKit verified cell targeting, reload and JSON download |
+| Pro production smoke | 29/29 steps in each of Chromium, Firefox and WebKit; no CSP violations or console errors |
+| Hosting and performance | 5/5 in Vite preview and 5/5 under the Pages base path |
+
+The optional external MySQL and PostgreSQL runs from v0.1.0 were not repeated. Touch tests used browser emulation, not physical devices.
+
+## Historical verification (v0.1.0 only)
 
 Results for the GitHub Pages release candidate of v0.1.0. Each row names the command that produced the result.
 
@@ -190,5 +204,5 @@ Results for the GitHub Pages release candidate of v0.1.0. Each row names the com
 ## History
 
 The public history starts with a single commit, the v0.1.0 release, which contains the application and its GitHub Pages
-deployment configuration. The annotated `v0.1.0` tag points at that commit, which is the build that is published. Later
+deployment configuration. The annotated `v0.1.0` tag points at that commit. Later
 releases are new commits on `main` with their own tags.

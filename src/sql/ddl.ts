@@ -485,7 +485,7 @@ class Planner {
         'type-passthrough',
         'info',
         'Data type emitted verbatim',
-        `"${raw}" is ${mapped.kind === 'modifier' ? 'a type with modifiers' : 'not a type SchemaCanvas knows'}; it is written to the ${this.dialect} DDL unchanged and not checked.`,
+        `"${raw}" is ${mapped.kind === 'modifier' ? 'a type with modifiers' : 'not a type SchemaCanvas Pro knows'}; it is written to the ${this.dialect} DDL unchanged and not checked.`,
         `Make sure ${this.dialect} accepts this type.`,
         [this.colRef(r, c)],
         { type: raw ?? '', variant: mapped.kind === 'modifier' ? 'modifier' : 'unknown', dialectName: this.dialect },
@@ -908,7 +908,7 @@ class Planner {
       if (!keyed.has(c.id)) continue;
       const base = this.resolveType(r, c).mapped.base;
       if (isLobBase(base)) {
-        this.add('key-lob-column', 'error', 'TEXT/BLOB/JSON column used in a key', `MySQL cannot index "${r.name}.${c.name}" (${base}) without a prefix length, which SchemaCanvas does not model.`, 'Use VARCHAR(n) (or VARBINARY) for key columns.', [this.colRef(r, c)], { relation: r.name, column: c.name, type: base });
+        this.add('key-lob-column', 'error', 'TEXT/BLOB/JSON column used in a key', `MySQL cannot index "${r.name}.${c.name}" (${base}) without a prefix length, which SchemaCanvas Pro does not model.`, 'Use VARCHAR(n) (or VARBINARY) for key columns.', [this.colRef(r, c)], { relation: r.name, column: c.name, type: base });
       }
     }
   }

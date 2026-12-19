@@ -132,7 +132,8 @@ export default defineMessages('shell', {
     'unavailable.title': 'Not available yet',
     'unavailable.message': 'This dialog is not available in this build.',
 
-    'about.title': 'About SchemaCanvas',
+    'about.title': 'About SchemaCanvas Pro',
+    'about.student': 'Open SchemaCanvas Student in a new tab',
     'about.description': 'A browser-based studio for Chen ER diagrams, horizontal relational schemas, Crow\'s Foot models and SQL.',
     'about.privacy': 'Everything runs in your browser. Your projects are stored on this device only.',
 
@@ -178,7 +179,7 @@ export default defineMessages('shell', {
     'settings.cleared': 'Local data cleared',
     'settings.clearFailed': 'Could not clear the data stored in this browser. It may still be there; try again or clear the site data in the browser settings.',
     'crash.title': 'Something went wrong',
-    'crash.body': 'SchemaCanvas hit an unexpected error. Your last autosave is kept in this browser and is not overwritten.',
+    'crash.body': 'SchemaCanvas Pro hit an unexpected error. Your last autosave is kept in this browser and is not overwritten.',
     'crash.reload': 'Reload',
     'crash.empty': 'Start with an empty project',
     'crash.emptyHint': 'Does not load the stored autosave; a copy of it is kept.',
@@ -319,7 +320,8 @@ export default defineMessages('shell', {
     'unavailable.title': '暂不可用',
     'unavailable.message': '此对话框在当前版本中不可用。',
 
-    'about.title': '关于 SchemaCanvas',
+    'about.title': '关于 SchemaCanvas Pro',
+    'about.student': '在新标签页中打开 SchemaCanvas Student',
     'about.description': '基于浏览器的数据库建模工作室，支持 Chen ER 图、横向关系模式、鸭脚模型和 SQL。',
     'about.privacy': '所有内容都在浏览器中运行，项目仅保存在此设备上。',
 
@@ -365,7 +367,7 @@ export default defineMessages('shell', {
     'settings.cleared': '已清除本地数据',
     'settings.clearFailed': '无法清除此浏览器中存储的数据，数据可能仍然存在。请重试，或在浏览器设置中清除站点数据。',
     'crash.title': '出错了',
-    'crash.body': 'SchemaCanvas 遇到意外错误。此浏览器中的上次自动保存内容已保留，不会被覆盖。',
+    'crash.body': 'SchemaCanvas Pro 遇到意外错误。此浏览器中的上次自动保存内容已保留，不会被覆盖。',
     'crash.reload': '重新加载',
     'crash.empty': '以空项目重新开始',
     'crash.emptyHint': '不会加载已存储的自动保存内容，并会保留其副本。',

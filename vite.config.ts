@@ -7,7 +7,7 @@ import { metaCsp } from './scripts/vite-csp.ts';
 const src = fileURLToPath(new URL('./src', import.meta.url));
 
 /**
- * Where the production build is served. GitHub Pages project site: https://xipuwang.github.io/schemacanvas/ -> '/schemacanvas/'.
+ * Where the production build is served. GitHub Pages project site: https://emorypw.github.io/schemacanvas/ -> '/schemacanvas/'.
  * Override for another host with SC_BASE, e.g. `SC_BASE=/ npm run build` (domain root) or `SC_BASE=./` (relative URLs, any
  * folder). The dev server and the e2e suites always run at '/'.
  */

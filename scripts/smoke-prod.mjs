@@ -3,7 +3,7 @@
 //   node scripts/smoke-prod.mjs <chromium|firefox|webkit|all> <url>
 //   e.g. npm run build && node scripts/serve-static.mjs dist 4173 /schemacanvas/ &   then
 //        node scripts/smoke-prod.mjs all http://127.0.0.1:4173/schemacanvas/
-//        node scripts/smoke-prod.mjs all https://xipuwang.github.io/schemacanvas/      (after a deployment)
+//        node scripts/smoke-prod.mjs all https://emorypw.github.io/schemacanvas/      (after a deployment)
 // Covers: cold load under the URL's path, fonts, example E (ER + relational), FK arrow tips on their target cells, table move,
 // building a Chen diagram from scratch, validation, conversion, undo/redo, auto-layout in the ELK worker, project save, SVG/PNG/PDF,
 // SQL (MySQL, PostgreSQL) and DBML exports, SQL import with a composite foreign key, autosave reload, reopening the saved file in a

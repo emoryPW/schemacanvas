@@ -66,10 +66,10 @@ test.describe.serial('Definition of Done: Company makes Drug, end to end', () =>
   let pngPath = '';
 
   // -------------------------------------------------------------------------------------------------------------------
-  test('1. open SchemaCanvas in the browser', async () => {
+  test('1. open SchemaCanvas Pro in the browser', async () => {
     const page = P();
     await openApp(page, { welcome: true });
-    await expect(page).toHaveTitle(/SchemaCanvas/);
+    await expect(page).toHaveTitle(/SchemaCanvas Pro/);
     await expect(page.getByRole('tab', { name: 'ER Diagram' })).toHaveAttribute('aria-selected', 'true');
     await expect(page.getByRole('complementary', { name: 'Parts library' })).toBeVisible();
     await expect(page.getByRole('complementary', { name: 'Properties' })).toBeVisible();

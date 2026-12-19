@@ -1,6 +1,13 @@
-# SchemaCanvas
+# SchemaCanvas v1.0.2
 
-SchemaCanvas is a browser-based studio for database modelling. You draw Chen entity-relationship diagrams in academic notation (weak
+- **[SchemaCanvas Pro](https://emorypw.github.io/schemacanvas/)** — the full modeling editor, including validation, conversion, SQL and database-aware diagrams.
+- **[SchemaCanvas Student](https://emorypw.github.io/schemacanvas/student/)** — a blank drawing sheet with manual shapes, editable rows, lines, arrows and bends. It gives no modeling hints. [Student controls and file format](student/README.md).
+
+The two editions use different file formats and autosave keys. Both are public on the same origin; Student is not a locked exam environment.
+
+## SchemaCanvas Pro
+
+SchemaCanvas Pro is the original, full-featured browser-based studio for database modelling. You draw Chen entity-relationship diagrams in academic notation (weak
 entities, composite / multivalued / derived attributes, identifying relationships, total and partial participation, recursive and n-ary
 relationships), convert them into a relational schema, and edit that schema as the horizontal single-row tables used in database courses:
 one bordered cell per attribute, primary keys underlined, and foreign-key arrows that end on exactly the referenced cell, including
@@ -20,10 +27,8 @@ More pictures and a walk-through of every step: [docs/USER-GUIDE.md](docs/USER-G
 
 ## Status
 
-**v0.1.0 public beta (release candidate), prepared for GitHub Pages.** Target: the public repository `xipuwang/schemacanvas`, site
-`https://xipuwang.github.io/schemacanvas/`. Feature-complete for the first release described in the product specification, with documented limitations:
-see [docs/KNOWN-LIMITATIONS.md](docs/KNOWN-LIMITATIONS.md). Verification results, release notes, build, GitHub Pages deployment and
-release steps: [RELEASE.md](RELEASE.md). Nothing is deployed or published yet. All rights reserved: no licence is granted
+**SchemaCanvas Pro v1.0.2** retains all original editor features. For limitations, see [docs/KNOWN-LIMITATIONS.md](docs/KNOWN-LIMITATIONS.md). Verification results, release notes, build, GitHub Pages deployment and
+release steps: [RELEASE.md](RELEASE.md). All rights reserved: no licence is granted
 (third-party components keep their own licences, see `public/THIRD-PARTY-NOTICES.txt`).
 
 ## Requirements
@@ -118,9 +123,9 @@ Full map and the rules behind it: [ARCHITECTURE.md](ARCHITECTURE.md) section 3. 
 
 ## Deployment
 
-**Target: GitHub Pages**, project site `https://xipuwang.github.io/schemacanvas/`, from the public repository `xipuwang/schemacanvas`
+**Target: GitHub Pages**, project site `https://emorypw.github.io/schemacanvas/`, from the public repository `emoryPW/schemacanvas`
 (source and site in one repository). The one-time setup, the release steps, the live-site checks and the rollback procedure are in
-[RELEASE.md](RELEASE.md). Nothing has been created, pushed or published yet.
+[RELEASE.md](RELEASE.md). The workflow deploys both editors together: Pro at the project root, Student at `student/` with its own JavaScript and CSS.
 
 The production build is a static site: no server code, no SPA fallback (there is no router). Asset URLs are built against a base path:
 
@@ -138,7 +143,7 @@ npm ci
 npm run release:build  # regenerates THIRD-PARTY-NOTICES.txt, type-checks, builds dist/, then runs the publish gate
 ```
 
-`npm run release:build` runs `npm run notices`, `npm run build`, and `npm run check:dist`. The last step, `scripts/check-dist.mjs`, fails if `dist/` contains:
+`npm run release:build` runs `npm run test:student`, `npm run notices`, `npm run build`, and `npm run check:dist`. The last step, `scripts/check-dist.mjs`, fails if `dist/` contains:
 - a source map;
 - an absolute local path or a `localhost` URL;
 - a dev-only package or a secret-like token;

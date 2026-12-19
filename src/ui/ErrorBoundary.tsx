@@ -4,8 +4,8 @@ import { downloadRecoverableData, requestEmptyStart, requestEmptyStartViaUrl, su
 
 /** Static text used when the catalogue itself cannot be read. Never depends on i18n. */
 const STATIC = {
-  en: { title: 'Something went wrong', body: 'SchemaCanvas hit an unexpected error. Your last autosave is kept in this browser and is not overwritten.', reload: 'Reload', empty: 'Start with an empty project', emptyHint: 'Does not load the stored autosave; a copy of it is kept.', download: 'Save the recovered data as a file', none: 'No stored data was found.', savedFrom: 'Saved the newest stored copy (from the {source}).', emptyFailed: 'Could not start with an empty project. Save the recovered data as a file, then clear this site\'s data.', srcAutosave: 'autosave', srcJournal: 'recovery journal', srcBackup: 'backup' },
-  zh: { title: '出错了', body: 'SchemaCanvas 遇到意外错误。此浏览器中的上次自动保存内容已保留，不会被覆盖。', reload: '重新加载', empty: '以空项目重新开始', emptyHint: '不会加载已存储的自动保存内容，并会保留其副本。', download: '将恢复的数据保存为文件', none: '未找到已存储的数据。', savedFrom: '已保存最新的存储副本（来自{source}）。', emptyFailed: '无法以空项目启动。请先将恢复的数据保存为文件，然后清除此网站的数据。', srcAutosave: '自动保存', srcJournal: '恢复日志', srcBackup: '备份' },
+  en: { title: 'Something went wrong', body: 'SchemaCanvas Pro hit an unexpected error. Your last autosave is kept in this browser and is not overwritten.', reload: 'Reload', empty: 'Start with an empty project', emptyHint: 'Does not load the stored autosave; a copy of it is kept.', download: 'Save the recovered data as a file', none: 'No stored data was found.', savedFrom: 'Saved the newest stored copy (from the {source}).', emptyFailed: 'Could not start with an empty project. Save the recovered data as a file, then clear this site\'s data.', srcAutosave: 'autosave', srcJournal: 'recovery journal', srcBackup: 'backup' },
+  zh: { title: '出错了', body: 'SchemaCanvas Pro 遇到意外错误。此浏览器中的上次自动保存内容已保留，不会被覆盖。', reload: '重新加载', empty: '以空项目重新开始', emptyHint: '不会加载已存储的自动保存内容，并会保留其副本。', download: '将恢复的数据保存为文件', none: '未找到已存储的数据。', savedFrom: '已保存最新的存储副本（来自{source}）。', emptyFailed: '无法以空项目启动。请先将恢复的数据保存为文件，然后清除此网站的数据。', srcAutosave: '自动保存', srcJournal: '恢复日志', srcBackup: '备份' },
 } as const;
 
 type Text = { title: string; body: string; reload: string; empty: string; emptyHint: string; download: string; none: string; savedFrom: string; emptyFailed: string; srcAutosave: string; srcJournal: string; srcBackup: string };
@@ -40,7 +40,7 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, State> {
 
   override componentDidCatch(error: unknown, info: ErrorInfo): void {
     suspendPersistence();
-    console.error('SchemaCanvas crashed', error, info.componentStack);
+    console.error('SchemaCanvas Pro crashed', error, info.componentStack);
   }
 
   override render(): ReactNode {

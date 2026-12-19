@@ -48,7 +48,19 @@ test.describe('boot', () => {
 
   test('document title follows the project name', async ({ page }) => {
     await boot(page);
-    await expect(page).toHaveTitle(/SchemaCanvas/);
+    const name = await page.getByTestId('project-name').innerText();
+    await expect(page).toHaveTitle(`${name} - SchemaCanvas Pro`);
+    await expect(page.getByRole('heading', { level: 1, name: `SchemaCanvas Pro - ${name}`, exact: true })).toBeAttached();
+    await expect(page.locator('.shell-wordmark')).toHaveText('SchemaCanvas Pro');
+  });
+
+  test('About identifies the Pro release', async ({ page }) => {
+    await boot(page);
+    await page.keyboard.press(`${mod}+k`);
+    const input = page.getByRole('combobox', { name: 'Search commands' });
+    await input.fill('About SchemaCanvas Pro');
+    await input.press('Enter');
+    await expect(page.getByRole('dialog', { name: 'About SchemaCanvas Pro', exact: true })).toContainText('SchemaCanvas Pro 1.0.2');
   });
 });
 

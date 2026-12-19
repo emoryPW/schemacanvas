@@ -10,8 +10,8 @@ import { defineMessages } from '../core';
 
 const rows: Row[] = [
   ['load.not-json', 'The file is not valid JSON.', '文件不是有效的 JSON。'],
-  ['load.wrong-format', 'This is not a SchemaCanvas project file.', '这不是 SchemaCanvas 项目文件。'],
-  ['load.newer-version', 'This file was saved by a newer version of SchemaCanvas and cannot be opened here.', '此文件由更新版本的 SchemaCanvas 保存，无法在当前版本中打开。'],
+  ['load.wrong-format', 'This is not a SchemaCanvas Pro project file.', '这不是 SchemaCanvas Pro 项目文件。'],
+  ['load.newer-version', 'This file was saved by a newer version of SchemaCanvas Pro and cannot be opened here.', '此文件由更新版本的 SchemaCanvas Pro 保存，无法在当前版本中打开。'],
   ['load.unsupported-version', 'This file uses a project format version that is no longer supported.', '此文件使用的项目格式版本已不再受支持。'],
   ['load.invalid-structure', 'The project data is damaged or incomplete.', '项目数据已损坏或不完整。'],
   ['load.invalid-structure.path', 'The project data is damaged or incomplete (problem at {path}).', '项目数据已损坏或不完整（问题出在 {path}）。'],

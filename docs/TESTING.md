@@ -70,7 +70,7 @@ usually means a leaked fixture.
   ```bash
   npm run build && npm run serve:dist &                       # serves dist/ at http://127.0.0.1:4173/schemacanvas/
   node scripts/smoke-prod.mjs all http://127.0.0.1:4173/schemacanvas/
-  node scripts/smoke-prod.mjs all https://xipuwang.github.io/schemacanvas/   # after a deployment
+  node scripts/smoke-prod.mjs all https://emorypw.github.io/schemacanvas/   # after a deployment
   ```
 
   Read a failure from the printed step name; the page errors and failed URLs are printed after it.

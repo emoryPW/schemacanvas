@@ -1,7 +1,7 @@
-# SchemaCanvas release checklist (GitHub Pages)
+# SchemaCanvas Pro and Student release checklist (GitHub Pages)
 
 Run this for every public release. A box is ticked only when the command ran in this checkout and passed; record the numbers in
-[RELEASE.md](RELEASE.md), section "Verification (v0.1.0)". The deployment itself is done by the GitHub Actions workflow `.github/workflows/pages.yml`; the one-time
+[RELEASE.md](RELEASE.md), in a new verification section for v1.0.2. The deployment itself is done by the GitHub Actions workflow `.github/workflows/pages.yml`; the one-time
 setup, the live-site checks and the rollback are in [RELEASE.md](RELEASE.md). Nothing in this repository deploys or publishes anything
 by itself; the last section is the owner's.
 
@@ -9,10 +9,10 @@ by itself; the last section is the owner's.
 
 - [ ] **Licence: All Rights Reserved** (decided for v0.1.0). There is no `LICENSE` file by design and no `"license"` field in `package.json`;
       do not add one unless the owner decides to grant a licence. Third-party licences ship in `THIRD-PARTY-NOTICES.txt`.
-- [ ] **Version set.** `package.json` `"version"` is `0.1.0`, and the annotated tag `v0.1.0` exists on the commit being published (`git tag -n v0.1.0`).
-- [ ] **Hosting:** GitHub Pages, project site `https://xipuwang.github.io/schemacanvas/` from the public repository `xipuwang/schemacanvas`.
+- [ ] **Version set.** `package.json` `"version"` is `1.0.2`, and the annotated tag `v1.0.2` exists on the commit being published (`git tag -n v1.0.2`).
+- [ ] **Hosting:** GitHub Pages, project site `https://emorypw.github.io/schemacanvas/` from the public repository `emoryPW/schemacanvas`.
       The site cannot send custom headers; see the table in README "Security headers on GitHub Pages".
-- [ ] **Author identity checked.** Every commit and the tag are by `Philip Wang <philipwang@uchicago.edu>` (repository-local Git config); that email becomes public on push. Check https://github.com/settings/emails (see RELEASE.md, "One-time setup and push", Identity warning).
+- [ ] **Author identity checked.** Verify new commits and the tag use your GitHub noreply address from https://github.com/settings/emails.
 
 ## 2. Clean build and publish gate
 
@@ -36,7 +36,8 @@ npm run release:build      # notices -> typecheck + vite build (base /schemacanv
 |---|---|---|
 | Type-check | `npm run typecheck` | 0 errors |
 | Unit + integration | `npx vitest run --maxWorkers=4` | 0 failed. On a heavily loaded machine, timing guards can time out; rerun the file alone before calling it a failure (docs/TESTING.md) |
-| Browser, full | `npm run test:e2e` | all passed (Chromium, about 16-20 min) |
+| Pro browser, full | `npm run test:e2e` | all passed (Chromium, about 16-20 min) |
+| Student | `npm run test:student`, then `STUDENT_URL=http://127.0.0.1:4173/schemacanvas/student/ node e2e/student/smoke.mjs` with `npm run serve:dist` running | manual drawing, accurate cell anchors, download/reopen, touch and isolated assets |
 | Cross-browser acceptance | `npm run e2e:cross` | all passed (Firefox + WebKit; needs `npx playwright install firefox webkit`) |
 | Production smoke (real input) | `npm run serve:dist` in one terminal, then `node scripts/smoke-prod.mjs all http://127.0.0.1:4173/schemacanvas/` | 29/29 steps in each engine, 0 console problems, 0 CSP violations |
 | Performance, hosting | `E2E_PORT=5223 PERF_MODE=preview npm run e2e:perf` and `E2E_PORT=5223 PERF_MODE=subfolder npm run e2e:perf` | 5/5 in each mode |
@@ -83,4 +84,4 @@ Then open `http://127.0.0.1:4173/schemacanvas/` in a desktop browser, preferably
   - `.vitest/`, `*.log` and `.tmp_interaction_vite.log` are local output;
   - `node_modules/` and `dist/` are build products.
 - [ ] Follow the one-time setup and push commands in [RELEASE.md](RELEASE.md), section "One-time setup". The first push to `main` starts the deployment.
-- [ ] Run the live-site checks in RELEASE.md, section "Verify the live site", and the smoke test on `https://xipuwang.github.io/schemacanvas/`.
+- [ ] Run the live-site checks in RELEASE.md, section "Verify the live site", and the smoke test on `https://emorypw.github.io/schemacanvas/`.

@@ -5,7 +5,7 @@
 // The expected base path is SC_BASE (default /schemacanvas/, the GitHub Pages project site), as in vite.config.ts.
 import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync, statSync, existsSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { join, relative, sep } from 'node:path';
 
 const dir = process.argv[2] ?? 'dist';
 const base = process.env.SC_BASE ?? '/schemacanvas/';
@@ -68,6 +68,30 @@ else {
   if (/frame-ancestors|report-uri|sandbox/.test(csp)) problems.push('index.html: frame-ancestors / report-uri / sandbox are not allowed in a meta CSP');
 }
 if (!html.includes('<meta name="referrer" content="no-referrer"')) problems.push('index.html: no referrer policy meta tag');
+// Student is a separate static build. Only its entry point and its own two
+// hashed assets belong here, never Pro chunks, dev-only files, or examples.
+const studentIndex = join(dir, 'student', 'index.html');
+if (!existsSync(studentIndex)) problems.push('student/index.html missing');
+else {
+  const student = readFileSync(studentIndex, 'utf8');
+  const version = JSON.parse(readFileSync('package.json', 'utf8')).version;
+  if (!student.includes(`<meta name="version" content="${version}">`)) problems.push('Student version does not match package.json');
+  const policy = student.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)"/)?.[1]?.split(/;\s*/) ?? [];
+  for (const rule of ["default-src 'none'", "script-src 'self'", "style-src 'self'", "object-src 'none'", "base-uri 'none'", "form-action 'none'"]) {
+    if (!policy.includes(rule)) problems.push(`Student CSP lacks ${rule}`);
+  }
+  if (!student.includes('<meta name="referrer" content="no-referrer">') || student.indexOf('Content-Security-Policy') > student.indexOf('<script')) {
+    problems.push('Student referrer or CSP meta missing or misplaced');
+  }
+  const refs = [...student.matchAll(/(?:src|href)="([^"]+)"/g)].map(m => m[1]);
+  if (refs.length !== 2 || !refs.some(r => /^\.\/assets\/index-[\w-]+\.js$/.test(r)) || !refs.some(r => /^\.\/assets\/index-[\w-]+\.css$/.test(r))
+      || student.match(/<script\b/g)?.length !== 1 || !/<script\b[^>]+src="\.\/assets\/[^"/]+\.js"[^>]*><\/script>/.test(student)) {
+    problems.push('Student must load only its own script and stylesheet');
+  }
+  const expected = new Set([studentIndex, ...refs.map(r => join(dir, 'student', r))]);
+  const shipped = files.filter(f => f.startsWith(join(dir, 'student') + sep));
+  if (shipped.length !== expected.size || shipped.some(f => !expected.has(f))) problems.push('Incorrect Student runtime file list');
+}
 // 404 page for the static host: present and linking back to the app under the base path
 if (!existsSync(join(dir, '404.html'))) problems.push('404.html missing');
 else if (base !== './' && !readFileSync(join(dir, '404.html'), 'utf8').includes(`href="${base}"`)) problems.push(`404.html: does not link to ${base}`);

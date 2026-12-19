@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import pkg from '../../../package.json' with { type: 'json' };
 import { useDeterministicIds } from '../ids';
 import { useFixedClock } from '../clock';
 import { defaultDiagramOptions } from '../defaults';
@@ -38,7 +39,7 @@ describe('serialize / parse round-trip', () => {
     expect(env.format).toBe(PROJECT_FORMAT);
     expect(env.schemaVersion).toBe(SCHEMA_VERSION);
     expect(env.savedAt).toBe('2026-02-03T04:05:06.000Z');
-    expect((env.app as Obj).name).toBe('SchemaCanvas');
+    expect(env.app).toEqual({ name: 'SchemaCanvas', version: pkg.version });
   });
 
   it('does not mutate a frozen input and loadProjectData does not mutate its raw input', () => {

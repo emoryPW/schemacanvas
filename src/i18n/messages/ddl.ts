@@ -249,8 +249,8 @@ const ddl: Row[] = [
     'ddl.type-passthrough',
     'explanation',
     'unknown',
-    '"{type}" is not a type SchemaCanvas knows; it is written to the {dialectName} DDL unchanged and not checked.',
-    '“{type}”不是 SchemaCanvas 认识的类型；它会原样写入 {dialect} DDL，不做检查。',
+    '"{type}" is not a type SchemaCanvas Pro knows; it is written to the {dialectName} DDL unchanged and not checked.',
+    '“{type}”不是 SchemaCanvas Pro 认识的类型；它会原样写入 {dialect} DDL，不做检查。',
   ),
   ['ddl.type-passthrough.suggestion', 'Make sure {dialectName} accepts this type.', '请确认 {dialect} 接受这种类型。'],
   ...issue(
@@ -405,8 +405,8 @@ const ddl: Row[] = [
     'ddl.key-lob-column',
     ['TEXT/BLOB/JSON column used in a key', '键中使用了 TEXT/BLOB/JSON 列'],
     [
-      'MySQL cannot index "{relation}.{column}" ({type}) without a prefix length, which SchemaCanvas does not model.',
-      'MySQL 不能在不指定前缀长度的情况下为“{relation}.{column}”（{type}）建立索引，而 SchemaCanvas 不支持前缀长度。',
+      'MySQL cannot index "{relation}.{column}" ({type}) without a prefix length, which SchemaCanvas Pro does not model.',
+      'MySQL 不能在不指定前缀长度的情况下为“{relation}.{column}”（{type}）建立索引，而 SchemaCanvas Pro 不支持前缀长度。',
     ],
     ['Use VARCHAR(n) (or VARBINARY) for key columns.', '键列请使用 VARCHAR(n)（或 VARBINARY）。'],
   ),

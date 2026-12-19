@@ -114,9 +114,9 @@ export function AppShell() {
   const name = useEditorStore((s) => s.project.name);
   const dirty = useEditorStore((s) => s.dirty);
   useEffect(() => startFocusPolicy(), []);
-  // "<name> - SchemaCanvas"; a leading bullet marks changes that are not saved yet (browser autosave or file)
+  // "<name> - SchemaCanvas Pro"; a leading bullet marks changes that are not saved yet (browser autosave or file)
   useEffect(() => {
-    document.title = `${dirty ? '\u2022 ' : ''}${name} - SchemaCanvas`;
+    document.title = `${dirty ? '\u2022 ' : ''}${name} - SchemaCanvas Pro`;
   }, [name, dirty]);
   return (
     <div className="shell" data-sheet-open={sheetOpen ? '' : undefined}>
@@ -132,7 +132,7 @@ export function AppShell() {
         {t('shell.skip')}
       </a>
       <header className="shell-header">
-        <VisuallyHidden as="h1">{`SchemaCanvas - ${name}`}</VisuallyHidden>
+        <VisuallyHidden as="h1">{`SchemaCanvas Pro - ${name}`}</VisuallyHidden>
         <Toolbar />
       </header>
       {ready ? (

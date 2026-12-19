@@ -404,7 +404,7 @@ export function Toolbar() {
       ) : (
         <>
           <span className="shell-wordmark" aria-hidden="true">
-            Schema<span>Canvas</span>
+            Schema<span>Canvas</span> Pro
           </span>
           <ProjectName />
           <Group label={tr('shell.toolbar.file')}>

@@ -132,7 +132,7 @@ test.describe('2 data-loss safety net', () => {
     await page.getByTestId('project-name').click();
     await page.getByRole('textbox', { name: 'Project name' }).fill('Previous work');
     await page.keyboard.press('Enter');
-    await expect(page).toHaveTitle(/Previous work - SchemaCanvas/);
+    await expect(page).toHaveTitle(/Previous work - SchemaCanvas Pro/);
     const before = await saveFile(page);
     await page.waitForTimeout(1000); // autosave lands
     expect(JSON.stringify(before)).toContain('Student');
@@ -143,14 +143,14 @@ test.describe('2 data-loss safety net', () => {
     await dialog.getByRole('button', { name: 'Open example' }).click();
     const toast = page.getByRole('status').filter({ hasText: 'Your previous project is in Recent projects.' });
     await expect(toast).toContainText('Opened Pharmacy system.');
-    await expect(page).toHaveTitle(/Pharmacy system - SchemaCanvas/);
+    await expect(page).toHaveTitle(/Pharmacy system - SchemaCanvas Pro/);
     await shot(page, 'reopen-toast-1440');
 
     // keyboard accessible action
     const action = toast.getByRole('button', { name: 'Reopen previous' });
     await action.focus();
     await page.keyboard.press('Enter');
-    await expect(page).toHaveTitle(/Previous work - SchemaCanvas/);
+    await expect(page).toHaveTitle(/Previous work - SchemaCanvas Pro/);
     await expect(page.getByRole('tab').first()).toBeVisible();
     expect(await saveFile(page)).toEqual(before);
     expect(errors).toEqual([]);
@@ -181,7 +181,7 @@ test.describe('2 data-loss safety net', () => {
     expect(await serious(page, '[role="dialog"]')).toEqual([]);
 
     await kept.getByRole('button', { name: 'Open Kept project' }).click();
-    await expect(page).toHaveTitle(/Kept project - SchemaCanvas/);
+    await expect(page).toHaveTitle(/Kept project - SchemaCanvas Pro/);
     expect(await saveFile(page)).toEqual(before);
 
     // the example we just left is now the recent one; delete it (with confirm)
@@ -463,8 +463,8 @@ test.describe('8 title and project rename', () => {
     await field.fill('Clinic');
     await page.keyboard.press('Enter');
     await expect(page.getByTestId('project-name')).toHaveText('Clinic');
-    await expect(page).toHaveTitle(/^(• )?Clinic - SchemaCanvas$/);
-    await expect(page).toHaveTitle('Clinic - SchemaCanvas'); // autosave landed: no bullet
+    await expect(page).toHaveTitle(/^(• )?Clinic - SchemaCanvas Pro$/);
+    await expect(page).toHaveTitle('Clinic - SchemaCanvas Pro'); // autosave landed: no bullet
     // Escape cancels
     await page.getByTestId('project-name').click();
     await page.getByRole('textbox', { name: 'Project name' }).fill('Nope');
@@ -485,7 +485,7 @@ test.describe('8 title and project rename', () => {
     await page.getByRole('textbox', { name: 'Project name' }).fill('Volatile');
     await page.keyboard.press('Enter');
     await page.waitForTimeout(900);
-    await expect(page).toHaveTitle('• Volatile - SchemaCanvas');
+    await expect(page).toHaveTitle('• Volatile - SchemaCanvas Pro');
   });
 });
 
